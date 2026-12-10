@@ -32,13 +32,10 @@
     el.pw.classList.remove("shake"); void el.pw.offsetWidth; el.pw.classList.add("shake");
     if (navigator.vibrate) navigator.vibrate(120);
   }
-  function wrong() {
-    shake(); toast("Wrong password"); setSub("Wrong password");
-  }
-  function setDoor(open) {
+  function setSent(open) {
     el.orb.className = "orb " + (open ? "open" : "closed");
-    el.state.textContent = open ? "Open" : "Closed";
-    setSub(open ? "Door opened" : "Door closed");
+    el.state.textContent = open ? "Open sent" : "Close sent";
+    setSub("Code sent to the lock. Check the door");
   }
   function setConnected(on, name) {
     el.status.classList.toggle("on", on);
@@ -169,20 +166,21 @@
   };
 
   /* ---------- door actions ---------- */
-  function perform(action) {
+  function perform(action, code) {
     if (!transport || busy) return Promise.resolve(false);
     busy = true;
-    var cmd = (action === "open" ? CFG.OPEN_COMMAND : CFG.CLOSE_COMMAND) + CFG.PASSWORD;
+    var cmd = (action === "open" ? CFG.OPEN_COMMAND : CFG.CLOSE_COMMAND) + code;
     return transport.send(cmd).then(function (ok) {
       busy = false;
       if (!ok) { onLost("Not sent. Connect again."); return false; }
-      setDoor(action === "open");
+      setSent(action === "open");
       return true;
     });
   }
   function typed(action) {
-    if (L.normalizePass(el.pw.value) !== CFG.PASSWORD) { wrong(); return; }
-    perform(action);
+    var c = L.normalizePass(el.pw.value);
+    if (c.length !== CFG.CODE_LENGTH) { shake(); toast("Enter " + CFG.CODE_LENGTH + " digit code"); return; }
+    perform(action, c);
   }
   el.open.onclick = function () { typed("open"); };
   el.close.onclick = function () { typed("close"); };
@@ -230,10 +228,10 @@
     for (i = 0; i < parts.length; i++) { c = L.parseCommand(parts[i]); if (c) return c; }
     return null;
   }
-  function pickPassword(heard) {
-    var parts = String(heard).split(" | "), i;
-    for (i = 0; i < parts.length; i++) if (L.normalizePass(parts[i]) === CFG.PASSWORD) return true;
-    return false;
+  function pickCode(heard) {
+    var parts = String(heard).split(" | "), i, c;
+    for (i = 0; i < parts.length; i++) { c = L.normalizePass(parts[i]); if (c.length === CFG.CODE_LENGTH) return c; }
+    return null;
   }
 
   function listening(on) {
@@ -251,15 +249,16 @@
       heard = t;
       var cmd = pickCommand(t);
       if (!cmd) { listening(false); setHint("Heard: " + String(t).split(" | ")[0] + ". Say open or close"); return null; }
-      setHint("Heard: " + cmd + ". Now say the password"); setSub("Say the password");
+      setHint("Heard: " + cmd + ". Now say the code"); setSub("Say the 4 digit code");
       listening(false);
       return sleep(700).then(function () {
         listening(true);
         return speech.listen();
       }).then(function (p) {
         listening(false);
-        if (pickPassword(p)) { setHint("Password OK"); return perform(cmd); }
-        wrong(); setHint("Wrong password. Tap Speak to try again");
+        var code = pickCode(p);
+        if (code) { setHint("Code sent to the lock"); return perform(cmd, code); }
+        shake(); toast("Say the " + CFG.CODE_LENGTH + " digit code"); setHint("Heard: " + String(p).split(" | ")[0] + ". Tap Speak and try again");
         return null;
       });
     }).catch(function (e) {

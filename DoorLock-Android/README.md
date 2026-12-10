@@ -20,11 +20,11 @@ builds the APK; download it from the Actions run, section Artifacts, `DoorLock-d
 1. Pair HC-05 in phone Bluetooth settings first (PIN `1234` or `0000`).
 2. Open Door Lock, allow **Nearby devices** and **Microphone**.
 3. Tap **Connect to HC-05**. If more than one paired device exists, pick HC-05 from the list.
-4. Type the password and tap Open / Close, or tap **Speak command**, say `open` or `close`, then say the password.
+4. Type the 4 digit code and tap Open / Close, or tap **Speak command**, say `open` or `close`, then say the code. The Arduino checks it.
 Voice uses the Google speech service of the phone, which needs internet.
 
 ## Notes
 - Android only (HC-05 is Bluetooth Classic, iPhone cannot connect to it).
 - The wiring is one way (HC-05 TXD to Arduino D0), so the app cannot read the real door state. The screen shows
   the last command that was sent. The keypad can change the door without the app knowing.
-- Change the password in `../DoorLock-Web/public/config.js` and in the Arduino sketch.
+- The password lives only in the Arduino sketch (`String pass`). The app just sends the code.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0F1012">
+<title>Door Lock</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app">
+  <header>
+    <h1>Door Lock</h1>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Not connected</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="orb closed" id="orb">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="9" rx="2.5"/>
+        <path class="shut" d="M8 11V8a4 4 0 0 1 8 0v3"/>
+        <path class="ajar" d="M8 11V8a4 4 0 0 1 7.5-1.9"/>
+        <circle cx="12" cy="15.5" r="1.1"/>
+      </svg>
+    </div>
+    <div class="state" id="state">Closed</div>
+    <div class="sub" id="sub">Connect to HC-05 to start</div>
+  </section>
+
+  <section class="controls">
+    <button class="field-btn" id="btnConnect">Connect to HC-05</button>
+    <div class="group">
+      <label for="pw">Password</label>
+      <input id="pw" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    </div>
+    <div class="row" id="rowBtns">
+      <button class="big primary" id="btnOpen" disabled>Open</button>
+      <button class="big secondary" id="btnClose" disabled>Close</button>
+    </div>
+    <button class="speak" id="btnSpeak" disabled>Speak command</button>
+    <div class="hint" id="hint">Tap Speak, say open or close</div>
+    <button class="demo" id="btnDemo">Demo mode</button>
+  </section>
+</main>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-label="Choose device">
+    <h2>Paired devices</h2>
+    <div id="devList"></div>
+    <button class="cancel" id="btnCancel">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

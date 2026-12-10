@@ -125,7 +125,7 @@
       transport = t; setConnected(true, label || name);
     }).catch(function (e) {
       transport = null; setConnected(false);
-      var m = (e && e.name === "NotFoundError") ? null : "Could not connect. Check HC-05 is paired and powered.";
+      var m = (e && e.name === "NotFoundError") ? null : "Could not connect" + (e && e.message ? ": " + e.message : ". Check HC-05 is paired and powered.");
       if (e && e.name === "InvalidStateError") m = "Port is busy. Close Serial Monitor and try again.";
       if (m) toast(m);
     }).then(function () { el.connect.disabled = false; });

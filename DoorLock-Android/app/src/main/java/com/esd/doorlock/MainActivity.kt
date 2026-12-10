@@ -188,7 +188,6 @@ class MainActivity : Activity() {
                 closeSocket()
                 try {
                     val a = adapter() ?: throw IOException("No Bluetooth")
-                    a.cancelDiscovery()
                     val dev = a.getRemoteDevice(address)
                     val s = openSocket(dev)
                     socket = s

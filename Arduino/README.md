@@ -23,4 +23,4 @@ Default 1234. Change it from the app. It is stored in EEPROM.
 The phone sets the clock on every connect. It is lost at power off, so guest codes and night lock pause until the next connect. A DS3231 module would fix that later.
 
 ## Protocol
-Text lines ending with newline. Open `Door_Lock.ino` for the full command list.
+Text lines ending with newline. The code is one file. Search for "PART" to find each section; each app command has its own small function in PART 16.

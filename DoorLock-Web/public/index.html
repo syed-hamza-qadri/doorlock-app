@@ -1,29 +1,43 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#ffffff">
-<title>Door Lock</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div id="app">
-  <header class="hdr"><h1 id="ttl">Door Lock</h1><div id="chip"></div></header>
-  <main id="main" aria-live="polite"></main>
-  <nav class="tabs" id="tabs" aria-label="Main">
-    <button class="tab" data-tab="home"><span class="pill"></span><span class="lbl">Home</span></button>
-    <button class="tab" data-tab="activity"><span class="pill"></span><span class="lbl">Activity</span></button>
-    <button class="tab" data-tab="access"><span class="pill"></span><span class="lbl">Access</span></button>
-    <button class="tab" data-tab="settings"><span class="pill"></span><span class="lbl">Settings</span></button>
-  </nav>
-  <div id="scrim" class="scrim"></div>
-  <div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
-  <div id="toast" class="toast" role="status"></div>
-</div>
-<script src="config.js"></script>
-<script src="logic.js"></script>
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Door Lock</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hdr">
+        <h1 id="ttl">Door Lock</h1>
+        <div id="chip"></div>
+      </header>
+      <main id="main" aria-live="polite"></main>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <button class="tab" data-tab="home">
+          <span class="pill"></span><span class="lbl">Home</span>
+        </button>
+        <button class="tab" data-tab="activity">
+          <span class="pill"></span><span class="lbl">Activity</span>
+        </button>
+        <button class="tab" data-tab="access">
+          <span class="pill"></span><span class="lbl">Access</span>
+        </button>
+        <button class="tab" data-tab="settings">
+          <span class="pill"></span><span class="lbl">Settings</span>
+        </button>
+      </nav>
+      <div id="scrim" class="scrim"></div>
+      <div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <script src="config.js"></script>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
